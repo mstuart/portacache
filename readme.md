@@ -47,6 +47,8 @@ await cache.clear();
 
 Returns a cache instance with `get`, `set`, `has`, `delete`, `clear`, and `prune` methods. All methods are async and return promises.
 
+In TypeScript, use `createCache<Value>()` to constrain stored values and get a typed result (including `undefined` for a missing or expired entry). The default value type remains `unknown`. If a stored value is a promise, `get` resolves to its awaited value.
+
 #### options
 
 Type: `object`

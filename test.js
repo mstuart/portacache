@@ -40,6 +40,12 @@ test("set and get a value", async (t) => {
   t.is(await cache.get("key"), "value");
 });
 
+test("get unwraps a stored promise value", async (t) => {
+  const cache = createCache();
+  await cache.set("key", Promise.resolve(42));
+  t.is(await cache.get("key"), 42);
+});
+
 test("get returns undefined for non-existent key", async (t) => {
   const cache = createCache();
   t.is(await cache.get("missing"), undefined);
