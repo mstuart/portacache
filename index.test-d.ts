@@ -16,3 +16,13 @@ expectType<Promise<void>>(cache.clear());
 expectType<Promise<number>>(cache.prune());
 
 expectError(createCache({ backend: "invalid" }));
+
+const typedCache = createCache<number>();
+expectType<Cache<number>>(typedCache);
+expectType<Promise<number | undefined>>(typedCache.get("key"));
+expectType<Promise<void>>(typedCache.set("key", 42));
+expectError(typedCache.set("key", "wrong value type"));
+
+const promiseCache = createCache<Promise<number>>();
+expectType<Promise<number | undefined>>(promiseCache.get("key"));
+expectType<Promise<void>>(promiseCache.set("key", Promise.resolve(42)));

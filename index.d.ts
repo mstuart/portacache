@@ -12,7 +12,7 @@ export interface CacheOptions {
   readonly ttl?: number;
 }
 
-export interface Cache {
+export interface Cache<V = unknown> {
   /**
 	Clear all entries from the cache.
 	*/
@@ -41,7 +41,7 @@ export interface Cache {
 	//=> 'value'
 	```
 	*/
-  get: (key: string) => Promise<unknown>;
+  get: (key: string) => Promise<Awaited<V> | undefined>;
 
   /**
 	Check if a key exists in the cache (respects TTL).
@@ -63,7 +63,7 @@ export interface Cache {
 	@param value - The value to store.
 	@param ttl - Optional TTL in milliseconds, overrides the default.
 	*/
-  set: (key: string, value: unknown, ttl?: number) => Promise<void>;
+  set: (key: string, value: V, ttl?: number) => Promise<void>;
 }
 
 /**
@@ -82,4 +82,6 @@ await cache.get('key');
 //=> 'value'
 ```
 */
-export default function createCache(options?: CacheOptions): Cache;
+export default function createCache<V = unknown>(
+  options?: CacheOptions
+): Cache<V>;
