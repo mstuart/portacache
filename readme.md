@@ -69,6 +69,8 @@ Default TTL in milliseconds for cache entries.
 ### cache.get(key)
 
 Returns the cached value, or `undefined` if not found or expired.
+An explicitly stored `undefined` also returns `undefined`; use `has`
+to distinguish a present entry from an absent or expired one.
 
 ### cache.set(key, value, ttl?)
 
