@@ -28,6 +28,8 @@ export interface Cache<V = unknown> {
   /**
 	Get a value from the cache.
 
+	Use has() to distinguish explicitly stored undefined from a missing entry.
+
 	@param key - The cache key.
 	@returns The cached value, or `undefined` if not found or expired.
 
