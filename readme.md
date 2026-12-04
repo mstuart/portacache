@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="portacache — Portable key-value cache that auto-selects the best storage backend" width="720">
+  <img src="docs/assets/logo.svg" alt="portacache — Portable in-memory key-value cache with TTL support" width="720">
 </div>
 
-<p align="center"><strong>Portable key-value cache that auto-selects the best storage backend</strong></p>
+<p align="center"><strong>Portable in-memory key-value cache with TTL support</strong></p>
 
 <p align="center">
   <a href="https://github.com/mstuart/portacache/actions/workflows/main.yml"><img src="https://github.com/mstuart/portacache/actions/workflows/main.yml/badge.svg" alt="CI"></a>
@@ -58,7 +58,9 @@ Type: `object`
 Type: `'auto' | 'memory'`\
 Default: `'auto'`
 
-The storage backend to use. Currently defaults to an in-memory Map store.
+Both supported values, `'auto'` and `'memory'`, currently use an in-memory Map
+store. Each cache instance has its own store; entries are not persisted across
+instances or process restarts.
 
 ##### ttl
 
