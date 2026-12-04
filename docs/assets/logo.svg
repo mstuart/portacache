@@ -49,6 +49,6 @@
     x="400"
     y="154"
   >
-    Portable key-value cache that auto-selects the best storage backend
+    Portable in-memory key-value cache with TTL support
   </text>
 </svg>

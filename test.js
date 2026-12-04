@@ -202,6 +202,17 @@ test("createCache accepts empty options", (t) => {
   t.is(typeof cache.get, "function");
 });
 
+test("auto and memory backends use independent volatile stores", async (t) => {
+  const automatic = createCache({ backend: "auto" });
+  const memory = createCache({ backend: "memory" });
+  await automatic.set("key", "automatic");
+  t.false(await memory.has("key"));
+  await memory.set("key", "memory");
+  t.is(await automatic.get("key"), "automatic");
+  t.is(await memory.get("key"), "memory");
+  t.false(await createCache({ backend: "auto" }).has("key"));
+});
+
 test("createCache works with no arguments", (t) => {
   const cache = createCache();
   t.is(typeof cache.get, "function");

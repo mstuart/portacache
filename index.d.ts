@@ -1,6 +1,6 @@
 export interface CacheOptions {
   /**
-	The storage backend to use.
+	Both supported values currently use an independent in-memory Map store.
 
 	@default 'auto'
 	*/
