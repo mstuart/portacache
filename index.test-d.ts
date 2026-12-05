@@ -1,5 +1,6 @@
 import { expectError, expectType } from "tsd";
-import createCache, { type Cache } from "./index.js";
+import type { Cache } from "./index.js";
+import createCache from "./index.js";
 
 const cache = createCache();
 expectType<Cache>(cache);

@@ -1,19 +1,48 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="portacache — Portable in-memory key-value cache with TTL support" width="720">
+  <img
+    src="docs/assets/logo.svg"
+    alt="portacache — Portable in-memory key-value cache with TTL support"
+    width="720"
+  >
 </div>
 
-<p align="center"><strong>Portable in-memory key-value cache with TTL support</strong></p>
+<p align="center">
+  <strong>Portable in-memory key-value cache with TTL support</strong>
+</p>
 
 <p align="center">
-  <a href="https://github.com/mstuart/portacache/actions/workflows/main.yml"><img src="https://github.com/mstuart/portacache/actions/workflows/main.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://www.npmjs.com/package/portacache"><img src="https://img.shields.io/npm/v/portacache?label=npm" alt="npm"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node 20+">
-  <a href="https://deepwiki.com/mstuart/portacache"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-  <a href="https://socket.dev/npm/package/portacache"><img src="https://socket.dev/api/badge/npm/package/portacache" alt="Socket"></a>
+  <a href="https://github.com/mstuart/portacache/actions/workflows/main.yml"
+    ><img
+      src="https://github.com/mstuart/portacache/actions/workflows/main.yml/badge.svg"
+      alt="CI"
+    ></a
+  >
+  <a href="LICENSE"
+    ><img
+      src="https://img.shields.io/badge/license-MIT-blue.svg"
+      alt="License: MIT"
+    ></a
+  >
+  <a href="https://www.npmjs.com/package/portacache"
+    ><img src="https://img.shields.io/npm/v/portacache?label=npm" alt="npm"></a
+  >
+  <img
+    src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg"
+    alt="Node 20+"
+  >
+  <a href="https://deepwiki.com/mstuart/portacache"
+    ><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a
+  >
+  <a href="https://socket.dev/npm/package/portacache"
+    ><img
+      src="https://socket.dev/api/badge/npm/package/portacache"
+      alt="Socket"
+    ></a
+  >
 </p>
 
 ---
+
 ## Install
 
 ```sh
@@ -23,19 +52,19 @@ npm install portacache
 ## Usage
 
 ```js
-import createCache from 'portacache';
+import createCache from "portacache";
 
-const cache = createCache({ttl: 5000});
+const cache = createCache({ ttl: 5000 });
 
-await cache.set('user', {name: 'Alice'});
+await cache.set("user", { name: "Alice" });
 
-await cache.get('user');
+await cache.get("user");
 //=> {name: 'Alice'}
 
-await cache.has('user');
+await cache.has("user");
 //=> true
 
-await cache.delete('user');
+await cache.delete("user");
 //=> true
 
 await cache.clear();
