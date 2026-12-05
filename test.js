@@ -51,6 +51,19 @@ test("get returns undefined for non-existent key", async (t) => {
   t.is(await cache.get("missing"), undefined);
 });
 
+test("has distinguishes a stored undefined value from an absent entry", async (t) => {
+  const cache = createCache();
+  await cache.set("present", undefined);
+  await cache.set("expired", undefined, 0);
+  t.is(await cache.get("present"), undefined);
+  t.true(await cache.has("present"));
+  t.is(await cache.get("absent"), undefined);
+  t.false(await cache.has("absent"));
+  t.false(await cache.has("expired"));
+  t.true(await cache.delete("present"));
+  t.false(await cache.has("present"));
+});
+
 test("set overwrites existing value", async (t) => {
   const cache = createCache();
   await cache.set("key", "first");
@@ -187,6 +200,17 @@ test("createCache returns an object with all methods", (t) => {
 test("createCache accepts empty options", (t) => {
   const cache = createCache({});
   t.is(typeof cache.get, "function");
+});
+
+test("auto and memory backends use independent volatile stores", async (t) => {
+  const automatic = createCache({ backend: "auto" });
+  const memory = createCache({ backend: "memory" });
+  await automatic.set("key", "automatic");
+  t.false(await memory.has("key"));
+  await memory.set("key", "memory");
+  t.is(await automatic.get("key"), "automatic");
+  t.is(await memory.get("key"), "memory");
+  t.false(await createCache({ backend: "auto" }).has("key"));
 });
 
 test("createCache works with no arguments", (t) => {

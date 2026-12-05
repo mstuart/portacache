@@ -1,6 +1,6 @@
 export interface CacheOptions {
   /**
-	The storage backend to use.
+	Both supported values currently use an independent in-memory Map store.
 
 	@default 'auto'
 	*/
@@ -27,6 +27,8 @@ export interface Cache<V = unknown> {
   delete: (key: string) => Promise<boolean>;
   /**
 	Get a value from the cache.
+
+	Use has() to distinguish explicitly stored undefined from a missing entry.
 
 	@param key - The cache key.
 	@returns The cached value, or `undefined` if not found or expired.

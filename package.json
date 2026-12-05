@@ -1,7 +1,7 @@
 {
   "name": "portacache",
   "version": "1.0.0",
-  "description": "Portable key-value cache that auto-selects the best storage backend",
+  "description": "Portable in-memory key-value cache with TTL support",
   "keywords": [
     "cache",
     "portable",
