@@ -46,6 +46,20 @@ test("get unwraps a stored promise value", async (t) => {
   t.is(await cache.get("key"), 42);
 });
 
+test("get propagates a stored promise rejection without evicting the entry", async (t) => {
+  const cache = createCache();
+  const failure = new Error("Result unavailable");
+  const result = Promise.withResolvers();
+  await cache.set("key", result.promise);
+
+  const rejected = t.throwsAsync(cache.get("key"));
+  result.reject(failure);
+  t.is(await rejected, failure);
+  t.true(await cache.has("key"));
+  t.is(await t.throwsAsync(cache.get("key")), failure);
+  t.true(await cache.delete("key"));
+});
+
 test("get returns undefined for non-existent key", async (t) => {
   const cache = createCache();
   t.is(await cache.get("missing"), undefined);
