@@ -29,6 +29,7 @@ export interface Cache<V = unknown> {
 	Get a value from the cache.
 
 	Use has() to distinguish explicitly stored undefined from a missing entry.
+	A rejected stored promise rejects the read and remains cached.
 
 	@param key - The cache key.
 	@returns The cached value, or `undefined` if not found or expired.

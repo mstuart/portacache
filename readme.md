@@ -102,6 +102,8 @@ Default TTL in milliseconds for cache entries.
 Returns the cached value, or `undefined` if not found or expired.
 An explicitly stored `undefined` also returns `undefined`; use `has`
 to distinguish a present entry from an absent or expired one.
+If a stored promise rejects, `get` rejects with the same reason. The entry
+remains in the cache until it expires, is removed, or is overwritten.
 
 ### cache.set(key, value, ttl?)
 
