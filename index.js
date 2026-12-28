@@ -35,12 +35,15 @@ class MemoryStore {
 }
 
 export default function createCache(options = {}) {
-  const { ttl: defaultTtl, backend: _backend = "auto" } = options;
+  const { ttl: defaultTtl, backend = "auto" } = options;
   const validateTtl = (ttl) => {
     if (ttl !== undefined && (!Number.isFinite(ttl) || ttl < 0)) {
       throw new TypeError("Expected `ttl` to be a non-negative finite number");
     }
   };
+  if (backend !== "auto" && backend !== "memory") {
+    throw new TypeError("Expected `backend` to be 'auto' or 'memory'");
+  }
   validateTtl(defaultTtl);
   const store = new MemoryStore();
 

@@ -176,6 +176,13 @@ test("zero TTL expires immediately", async (t) => {
   t.is(await cache.get("key"), undefined);
 });
 
+test("rejects unsupported backend names", (t) => {
+  t.throws(() => createCache({ backend: "redis" }), {
+    instanceOf: TypeError,
+    message: "Expected `backend` to be 'auto' or 'memory'",
+  });
+});
+
 test("rejects invalid TTL values", async (t) => {
   t.throws(() => createCache({ ttl: -1 }), { instanceOf: TypeError });
   const cache = createCache();
