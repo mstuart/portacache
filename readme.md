@@ -108,6 +108,8 @@ remains in the cache until it expires, is removed, or is overwritten.
 ### cache.set(key, value, ttl?)
 
 Store a value in the cache. Optionally pass a per-entry `ttl` in milliseconds that overrides the default.
+For a native promise from the current runtime realm, the cache observes rejection
+when storing it so a later `get` can report the original error.
 
 ### cache.has(key)
 
