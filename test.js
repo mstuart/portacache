@@ -34,6 +34,30 @@ test("prune releases unread expired values without removing live entries", async
 const execFileAsync = promisify(execFile);
 const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
 
+test("a cached promise may reject before the first read", async (t) => {
+  const moduleUrl = new URL("./index.js", import.meta.url).href;
+  const script = `
+    import assert from "node:assert/strict";
+    import { setImmediate } from "node:timers/promises";
+    import createCache from ${JSON.stringify(moduleUrl)};
+    const cache = createCache();
+    const reason = new Error("background load failed");
+    await cache.set("key", Promise.reject(reason));
+    await setImmediate();
+    assert.equal(await cache.has("key"), true);
+    await assert.rejects(cache.get("key"), (error) => error === reason);
+    await assert.rejects(cache.get("key"), (error) => error === reason);
+    console.log("cached rejection observed");
+  `;
+  const { stdout } = await execFileAsync(process.execPath, [
+    "--unhandled-rejections=strict",
+    "--input-type=module",
+    "--eval",
+    script,
+  ]);
+  t.is(stdout.trim(), "cached rejection observed");
+});
+
 test("set and get a value", async (t) => {
   const cache = createCache();
   await cache.set("key", "value");

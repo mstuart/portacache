@@ -94,6 +94,10 @@ export default function createCache(options = {}) {
     async set(key, value, ttl) {
       validateTtl(ttl);
       const effectiveTtl = ttl ?? defaultTtl;
+      if (value instanceof Promise) {
+        // A later get() still awaits the original value and its rejection.
+        value.catch(() => undefined);
+      }
       const entry = {
         expiry:
           effectiveTtl === undefined ? undefined : Date.now() + effectiveTtl,
